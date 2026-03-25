@@ -49,3 +49,6 @@ button{
     min-width: 120px;
     border-radius: 8px;
 }
+.message-display{
+    text-align: center;
+}
