@@ -2,6 +2,8 @@ function takeLives(){
     //Convert NodeList to Array
     let livesArr = Array.from(document.querySelectorAll(".heart"));
     livesArr.pop();
+    document.querySelector(".heart").remove();
+    
 }
 
 function getComputerChoice(){
@@ -16,61 +18,91 @@ function displayScore(humanScore, computerScore){
    playerScoreSpan.textContent = humanScore;
    computerScoreSpan.textContent = computerScore;
 }
+function displayWeapons(humanWeapon, computerWeapon){
+   displayParagraph.textContent = `YOU CHOSE: ${humanWeapon} - COMPUTER CHOSE: ${computerWeapon}`;
+}
+function blockButtons(){
+   rock_btn.disabled = true;
+   paper_btn.disabled = true;
+   scissors_btn.disabled = true;
+}
+function resetGame(){
+   return;
+}
 
-function game_logic(user_choice, computer_choice){
-   if (user_choice === "rock"){
-      if (computer_choice === "rock"){
+
+function game_logic(userChoice, computerChoice){
+   if (userScore == 5){
+      displayParagraph.textContent = "YOU WON THE GAME";
+      blockButtons();
+   }
+   if (computerScore == 5){
+      displayParagraph.textContent = "COMPUTER WON THE GAME";
+      blockButtons();
+   }
+   if (userChoice === "rock"){
+      if (computerChoice === "rock"){
          
          console.log("TIE");
-      }else if (computer_choice === "paper"){
+      }else if (computerChoice === "paper"){
          console.log("COMPUTER WINS");
          computerScore += 1;
+         takeLives()
       }else{
          console.log("YOU WIN");
          userScore += 1;
       }
-      console.log(`You chose ${user_choice} and computer chose ${computer_choice}`);
+      console.log(`You chose ${userChoice} and computer chose ${computerChoice}`);
    }
-   if (user_choice === "paper"){
-      if (computer_choice === "rock"){
+   if (userChoice === "paper"){
+      if (computerChoice === "rock"){
          console.log("You win");
          userScore += 1;
-      }else if (computer_choice ==="paper"){
+      }else if (computerChoice ==="paper"){
          console.log("TIE");
       }else{
          console.log("Computer wins!");
          computerScore += 1;
+         takeLives()
       }
-      console.log(`You chose ${user_choice} and computer chose ${computer_choice}`);
+      console.log(`You chose ${userChoice} and computer chose ${computerChoice}`);
    }
-   if (user_choice === "scissors"){
-      if(computer_choice === "scissors"){
+   if (userChoice === "scissors"){
+      if(computerChoice === "scissors"){
          console.log("TIE");
-      }else if (computer_choice === "paper"){
+      }else if (computerChoice === "paper"){
          console.log("YOU WIN");
          userScore +=1;
       }else{
          console.log("COMPUTER_WINS");
          computerScore +=1;
+         takeLives()
       }
-      console.log(`You chose ${user_choice} and computer chose ${computer_choice}`);
+      console.log(`You chose ${userChoice} and computer chose ${computerChoice}`);
    }
    console.log(`User: ${userScore}      Computer: ${computerScore}`)
    displayScore(userScore, computerScore);
+   let userWeapon = userChoice == "rock" ? "🪨" : userChoice == "paper" ? "📄" : "✂️";
+   let computerWeapon =  computerChoice == "rock" ? "🪨" : computerChoice == "paper" ? "📄" : "✂️";
+   displayWeapons(userWeapon, computerWeapon);
 
 }
 
 let userScore = 0;
 let computerScore = 0;
-let rock_btn = document.querySelector("#rock").addEventListener("click", () =>{
+let rock_btn = document.querySelector("#rock")
+rock_btn.addEventListener("click", () =>{
    game_logic("rock", getComputerChoice());
 });
-let paper_btn = document.querySelector("#paper").addEventListener("click", () =>{
+let paper_btn = document.querySelector("#paper")
+paper_btn.addEventListener("click", () =>{
    game_logic("paper", getComputerChoice());
 });
-let scissors_btn = document.querySelector("#scissors").addEventListener("click", () =>{
+let scissors_btn = document.querySelector("#scissors")
+scissors_btn.addEventListener("click", () =>{
    game_logic("scissors", getComputerChoice());
-})
+});
+let displayParagraph = document.querySelector(".weapons-display");
 
 
 
